@@ -7,6 +7,7 @@
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css">
   <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/pmtiles@4/dist/pmtiles.js"></script>
   <script src="config.js"></script>
   <style>
     html, body, #map { margin: 0; height: 100%; }
@@ -139,6 +140,7 @@
       <li><span class="ico"><img src="icons/bivouac.svg" alt=""></span>Bivouac, shelter</li>
       <li><span class="ico"><img src="icons/viewpoint.svg" alt=""></span>Viewpoint</li>
       <li><span class="ico"><img src="icons/cave.svg" alt=""></span>Cave</li>
+      <li><svg width="34" height="14"><g fill="none" stroke="#4b4139" stroke-width="1.6" stroke-linecap="round"><path d="M3 4 Q11 1 19 4"/><path d="M5 8 Q13 5 21 8"/><path d="M7 12 Q15 9 23 12"/><path d="M20 5 Q27 3 32 6"/><path d="M22 10 Q28 8 33 11"/></g></svg>Rock drawing (experimental, z14+)</li>
     </ul>
     <button class="notesbtn" id="notesBtn">Design choices ▸</button>
 
@@ -209,6 +211,9 @@
   // trim: a stray space pasted with the key breaks every request
   const KEY = String(window.MAPTILER_KEY || "").trim();
   const SPRITE_URL = new URL("sprite", location.href).href + "?v=" + V;
+  // The rock drawing is one PMTiles file next to this page, read with HTTP range requests
+  const ROCKS_URL = new URL("rocce.pmtiles", location.href).href;
+  maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile);
 
   // ---- Legend panel: header collapses it; the button opens the design notes beside it
   const panel = document.getElementById("panel");
@@ -265,7 +270,8 @@
   fetch("style.json?v=" + V, { cache: "no-store" })
     .then(r => r.text())
     .then(text => JSON.parse(text.replaceAll("{key}", KEY)
-                                 .replaceAll("{sprite}", SPRITE_URL)))
+                                 .replaceAll("{sprite}", SPRITE_URL)
+                                 .replaceAll("{rocks}", ROCKS_URL)))
     .then(style => {
       const map = new maplibregl.Map({
         container: "map",

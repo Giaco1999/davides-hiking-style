@@ -1,7 +1,7 @@
 {
   "version": 8,
   "name": "Davide's Hiking Style",
-  "metadata": {"author": "Davide Giacomini", "data": "MapTiler Planet v3 and v4, Outdoor, Contours v2, Terrain RGB v2"},
+  "metadata": {"author": "Davide Giacomini", "data": "MapTiler Planet v3 and v4, Outdoor, Contours v2, Terrain RGB v2; rock drawing generated from Regione FVG LiDAR and OpenStreetMap"},
   "center": [13.2346, 46.0637],
   "zoom": 12.5,
   "sources": {
@@ -65,7 +65,9 @@
         ]
       }
     },
-    "dem": {"type": "raster-dem", "url": "https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json?key={key}"}
+    "dem": {"type": "raster-dem", "url": "https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json?key={key}"},
+    "rocks": {"type": "raster", "url": "pmtiles://{rocks}", "tileSize": 256,
+              "attribution": "Rock drawing generated from <a href=\"https://irdat.regione.fvg.it/\">Regione FVG</a> LiDAR (IODL 2.0) and OpenStreetMap"}
   },
   "glyphs": "https://api.maptiler.com/fonts/{fontstack}/{range}.pbf?key={key}",
   "sprite": "{sprite}",
@@ -298,6 +300,17 @@
           16,
           ["case", ["==", ["%", ["get", "height"], 100], 0], 1.9, 0.6]
         ]
+      }
+    },
+    {
+      "id": "rock-drawing",
+      "type": "raster",
+      "source": "rocks",
+      "minzoom": 14,
+      "paint": {
+        "raster-opacity": ["interpolate", ["linear"], ["zoom"], 14, 0.8, 15, 0.95],
+        "raster-resampling": "linear",
+        "raster-fade-duration": 0
       }
     },
     {
