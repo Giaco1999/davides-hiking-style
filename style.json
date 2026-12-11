@@ -306,7 +306,8 @@
       "id": "rock-drawing",
       "type": "raster",
       "source": "rocks",
-      "minzoom": 14,
+      "minzoom": 15,
+      "layout": {"visibility": "none"},
       "paint": {
         "raster-opacity": 1,
         "raster-resampling": "linear",
