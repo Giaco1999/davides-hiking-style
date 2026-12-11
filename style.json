@@ -308,7 +308,7 @@
       "source": "rocks",
       "minzoom": 14,
       "paint": {
-        "raster-opacity": ["interpolate", ["linear"], ["zoom"], 14, 0.8, 15, 0.95],
+        "raster-opacity": 1,
         "raster-resampling": "linear",
         "raster-fade-duration": 0
       }
