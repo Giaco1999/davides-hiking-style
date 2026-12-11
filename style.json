@@ -66,7 +66,7 @@
       }
     },
     "dem": {"type": "raster-dem", "url": "https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json?key={key}"},
-    "rocks": {"type": "raster", "url": "pmtiles://{rocks}", "tileSize": 256,
+    "rocks": {"type": "vector", "url": "pmtiles://{rocks}",
               "attribution": "Rock drawing generated from <a href=\"https://irdat.regione.fvg.it/\">Regione FVG</a> LiDAR (IODL 2.0) and OpenStreetMap"}
   },
   "glyphs": "https://api.maptiler.com/fonts/{fontstack}/{range}.pbf?key={key}",
@@ -302,18 +302,24 @@
         ]
       }
     },
-    {
-      "id": "rock-drawing",
-      "type": "raster",
-      "source": "rocks",
-      "minzoom": 12,
-      "layout": {"visibility": "none"},
-      "paint": {
-        "raster-opacity": 1,
-        "raster-resampling": "linear",
-        "raster-fade-duration": 0
-      }
-    },
+    {"id": "rock-mask", "type": "fill", "source": "rocks", "source-layer": "rock_mask", "minzoom": 12,
+     "layout": {"visibility": "none"},
+     "paint": {"fill-color": "#ece8e1", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 12, 0.75, 15, 0.85], "fill-antialias": true}},
+    {"id": "rock-hatch", "type": "line", "source": "rocks", "source-layer": "rock_hatch", "minzoom": 12,
+     "layout": {"visibility": "none", "line-cap": "round", "line-join": "round"},
+     "paint": {"line-color": "#2b2927",
+               "line-width": ["interpolate", ["exponential", 2], ["zoom"], 12, 0.15, 14, 0.5, 15, 0.95, 16, 1.6, 18, 6.4],
+               "line-opacity": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 14, 0.9]}},
+    {"id": "rock-dots", "type": "circle", "source": "rocks", "source-layer": "rock_dots", "minzoom": 13,
+     "filter": ["==", ["get", "kind"], "dot"],
+     "layout": {"visibility": "none"},
+     "paint": {"circle-color": "#2b2927", "circle-stroke-width": 0,
+               "circle-radius": ["interpolate", ["exponential", 2], ["zoom"], 13, ["*", 0.12, ["get", "r"]], 16, ["*", 0.95, ["get", "r"]], 18, ["*", 3.8, ["get", "r"]]]}},
+    {"id": "rock-boulders", "type": "circle", "source": "rocks", "source-layer": "rock_dots", "minzoom": 15,
+     "filter": ["==", ["get", "kind"], "boulder"],
+     "layout": {"visibility": "none"},
+     "paint": {"circle-color": "rgba(0,0,0,0)", "circle-stroke-color": "#2b2927", "circle-stroke-width": 0.8,
+               "circle-radius": ["interpolate", ["exponential", 2], ["zoom"], 15, ["*", 0.5, ["get", "r"]], 16, ["*", 1, ["get", "r"]], 18, ["*", 4, ["get", "r"]]]}},
     {
       "id": "waterway",
       "type": "line",
