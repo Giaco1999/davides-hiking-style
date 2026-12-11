@@ -140,7 +140,7 @@
       <li><span class="ico"><img src="icons/bivouac.svg" alt=""></span>Bivouac, shelter</li>
       <li><span class="ico"><img src="icons/viewpoint.svg" alt=""></span>Viewpoint</li>
       <li><span class="ico"><img src="icons/cave.svg" alt=""></span>Cave</li>
-      <li><svg width="34" height="14"><g fill="none" stroke="#4b4139" stroke-width="1.6" stroke-linecap="round"><path d="M3 4 Q11 1 19 4"/><path d="M5 8 Q13 5 21 8"/><path d="M7 12 Q15 9 23 12"/><path d="M20 5 Q27 3 32 6"/><path d="M22 10 Q28 8 33 11"/></g></svg>Rock drawing (experimental, z15+, Rocks button)</li>
+      <li><svg width="34" height="14"><g fill="none" stroke="#4b4139" stroke-width="1.6" stroke-linecap="round"><path d="M3 4 Q11 1 19 4"/><path d="M5 8 Q13 5 21 8"/><path d="M7 12 Q15 9 23 12"/><path d="M20 5 Q27 3 32 6"/><path d="M22 10 Q28 8 33 11"/></g></svg>Rock drawing (experimental, z12+, Rocks button)</li>
     </ul>
     <button class="notesbtn" id="notesBtn">Design choices ▸</button>
 
@@ -212,7 +212,7 @@
   const KEY = String(window.MAPTILER_KEY || "").trim();
   const SPRITE_URL = new URL("sprite", location.href).href + "?v=" + V;
   // The rock drawing is one PMTiles file next to this page, read with HTTP range requests
-  const ROCKS_VERSION = 6;   // raise this number every time rocce.pmtiles is replaced, so browsers and the CDN fetch the new file
+  const ROCKS_VERSION = 7;   // raise this number every time rocce.pmtiles is replaced, so browsers and the CDN fetch the new file
   const ROCKS_URL = new URL("rocce.pmtiles?v=" + ROCKS_VERSION, location.href).href;
   maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile);
 
@@ -270,7 +270,7 @@
         map.setLayoutProperty("rock-drawing", "visibility", on ? "visible" : "none");
         b.classList.toggle("on", on);
         const c = map.getCenter();
-        if (on && (map.getZoom() < 14.5 || Math.abs(c.lat - 46.468) > 0.06 || Math.abs(c.lng - 13.15) > 0.09))
+        if (on && (map.getZoom() < 11.5 || Math.abs(c.lat - 46.468) > 0.06 || Math.abs(c.lng - 13.15) > 0.09))
           map.flyTo({ center: [13.1637, 46.4612], zoom: 15, duration: 1500 });
       });
       this.el.appendChild(b);
