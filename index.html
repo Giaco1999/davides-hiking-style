@@ -212,8 +212,9 @@
   const KEY = String(window.MAPTILER_KEY || "").trim();
   const SPRITE_URL = new URL("sprite", location.href).href + "?v=" + V;
   // The rock drawing is one PMTiles file next to this page, read with HTTP range requests
-  const ROCKS_VERSION = 8;   // raise this number every time rocce.pmtiles is replaced, so browsers and the CDN fetch the new file
+  const ROCKS_VERSION = 10;   // raise this number every time rocce.pmtiles is replaced, so browsers and the CDN fetch the new file
   const ROCKS_URL = new URL("rocce.pmtiles?v=" + ROCKS_VERSION, location.href).href;
+  const ROCKS_RELIEF_URL = new URL("rocce_rilievo.pmtiles?v=" + ROCKS_VERSION, location.href).href;
   maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile);
 
   // ---- Legend panel: header collapses it; the button opens the design notes beside it
@@ -294,7 +295,7 @@
     .then(r => r.text())
     .then(text => JSON.parse(text.replaceAll("{key}", KEY)
                                  .replaceAll("{sprite}", SPRITE_URL)
-                                 .replaceAll("{rocks}", ROCKS_URL)))
+                                 .replaceAll("{rocks}", ROCKS_URL).replaceAll("{rocks_relief}", ROCKS_RELIEF_URL)))
     .then(style => {
       const map = new maplibregl.Map({
         container: "map",
