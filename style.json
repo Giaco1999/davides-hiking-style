@@ -150,6 +150,9 @@
       "filter": ["any", ["==", ["get", "class"], "ice"], ["==", ["get", "subclass"], "glacier"]],
       "paint": {"fill-color": "#eef6fb"}
     },
+    {"id": "rock-relief", "type": "raster", "source": "rocks-relief", "minzoom": 7,
+     "layout": {"visibility": "none"},
+     "paint": {"raster-opacity": 1, "raster-resampling": "linear", "raster-fade-duration": 0}},
     {
       "id": "hillshade",
       "type": "hillshade",
@@ -303,9 +306,6 @@
         ]
       }
     },
-    {"id": "rock-relief", "type": "raster", "source": "rocks-relief", "minzoom": 7,
-     "layout": {"visibility": "none"},
-     "paint": {"raster-opacity": 1, "raster-resampling": "linear", "raster-fade-duration": 0}},
     {"id": "rock-hatch", "type": "line", "source": "rocks", "source-layer": "rock_hatch", "minzoom": 11.5,
      "layout": {"visibility": "none", "line-cap": "round", "line-join": "round"},
      "paint": {"line-color": "#2b2927",
