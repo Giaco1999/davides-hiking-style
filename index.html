@@ -197,6 +197,8 @@
         <li><a href="#13/46.51/12.235">Sorapiss</a>: bivouacs, Lago di Sorapiss. <span class="coord">46.5100, 12.2350</span></li>
         <li><a href="#12.5/46.0637/13.2346">Udine</a>: built-up masses, state roads, railways. <span class="coord">46.0637, 13.2346</span></li>
         <li><a href="#8/45.95/11.6">The Dolomites and Lake Garda</a>: the overview.</li>
+        <li><a href="#14/46.4750/13.1377" data-rocks>Monte Sernio</a>: experimental rock drawing and scree generated from 1 m LiDAR (switches Rocks on). <span class="coord">46.4750, 13.1377</span></li>
+        <li><a href="#12.6/45.862/6.888" data-rocks>Mont Blanc massif</a>, French side: the same rock model run unchanged on terrain it never saw; glaciers masked out, no drawing where 1 m LiDAR is missing (switches Rocks on). <span class="coord">45.8620, 6.8880</span></li>
       </ul>
       <p class="muted">The work was greatly sped up by using Claude (Anthropic) to write both the style code and this HTML page. The cartographic choices, and the review of every result, are mine.</p>
   </div>
@@ -212,7 +214,7 @@
   const KEY = String(window.MAPTILER_KEY || "").trim();
   const SPRITE_URL = new URL("sprite", location.href).href + "?v=" + V;
   // The rock drawing is one PMTiles file next to this page, read with HTTP range requests
-  const ROCKS_VERSION = 22;   // raise this number every time rocce.pmtiles is replaced, so browsers and the CDN fetch the new file
+  const ROCKS_VERSION = 23;   // raise this number every time rocce.pmtiles is replaced, so browsers and the CDN fetch the new file
   const ROCKS_URL = new URL("rocce.pmtiles?v=" + ROCKS_VERSION, location.href).href;
   const ROCKS_RELIEF_URL = new URL("rocce_rilievo.pmtiles?v=" + ROCKS_VERSION, location.href).href;
   const ROCKS_DOTS_URL = new URL("rocce_puntini.pmtiles?v=" + ROCKS_VERSION, location.href).href;
@@ -235,6 +237,13 @@
   // on phones the notes cover the map: close them when a place link is chosen
   document.querySelectorAll(".spots a").forEach(a => a.addEventListener("click", () => {
     if (window.innerWidth <= 700) setNotes(false);
+  }));
+  // the rock examples switch the experimental rock drawing on once the map has moved there
+  document.querySelectorAll(".spots a[data-rocks]").forEach(a => a.addEventListener("click", () => {
+    setTimeout(() => {
+      const b = [...document.querySelectorAll("button")].find(x => x.textContent === "Rocks");
+      if (b && !b.classList.contains("on")) b.click();
+    }, 400);
   }));
   notesBtn.addEventListener("click", () => {
     setNotes(!notesPanel.classList.contains("open"));
@@ -321,6 +330,18 @@
       map.addControl(new Toggle3D(), "bottom-right");
       map.addControl(new ToggleRocks(), "bottom-right");
       map.addControl(new ZoomBadge(), "bottom-right");
+
+      // Rock drawing in 3D: when the map is tilted, the hatching seen at a grazing angle turns into grey noise
+      // and the pale rock mask reads like snow, so lighten the hatching and darken the mask a little with the pitch
+      const rocksForPitch = () => {
+        if (!map.getLayer("rock-hatch") || !map.getLayer("rock-relief")) return;
+        const t = Math.min(Math.max((map.getPitch() - 20) / 35, 0), 1);
+        const k = 1 - 0.35 * t;
+        map.setPaintProperty("rock-hatch", "line-opacity", ["interpolate", ["linear"], ["zoom"], 11.5, 0, 12.5, 0.8 * k, 14, 0.95 * k]);
+        map.setPaintProperty("rock-relief", "raster-brightness-max", 1 - 0.2 * t);
+      };
+      map.on("load", rocksForPitch);
+      map.on("pitch", rocksForPitch);
 
       // ---- Place search (MapTiler Geocoding API), limited to the map's area
       const box = document.getElementById("searchBox");
