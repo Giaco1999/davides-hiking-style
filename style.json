@@ -69,7 +69,7 @@
     "rocks-relief": {"type": "raster", "url": "pmtiles://{rocks_relief}", "tileSize": 256},
     "rocks-dots": {"type": "vector", "url": "pmtiles://{rocks_dots}"},
     "rocks": {"type": "vector", "url": "pmtiles://{rocks}",
-              "attribution": "Rock drawing generated from <a href=\"https://irdat.regione.fvg.it/\">Regione FVG</a> LiDAR (IODL 2.0), true orthophoto 2017-2020 and OpenStreetMap"}
+              "attribution": "Rock drawing generated from <a href=\"https://irdat.regione.fvg.it/\">Regione FVG</a> LiDAR (IODL 2.0), true orthophoto 2017-2020, <a href=\"https://geoservices.ign.fr/\">IGN</a> LiDAR HD and orthophoto (Licence Ouverte 2.0) and OpenStreetMap"}
   },
   "glyphs": "https://api.maptiler.com/fonts/{fontstack}/{range}.pbf?key={key}",
   "sprite": "{sprite}",

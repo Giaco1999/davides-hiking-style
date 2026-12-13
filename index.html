@@ -212,7 +212,7 @@
   const KEY = String(window.MAPTILER_KEY || "").trim();
   const SPRITE_URL = new URL("sprite", location.href).href + "?v=" + V;
   // The rock drawing is one PMTiles file next to this page, read with HTTP range requests
-  const ROCKS_VERSION = 19;   // raise this number every time rocce.pmtiles is replaced, so browsers and the CDN fetch the new file
+  const ROCKS_VERSION = 21;   // raise this number every time rocce.pmtiles is replaced, so browsers and the CDN fetch the new file
   const ROCKS_URL = new URL("rocce.pmtiles?v=" + ROCKS_VERSION, location.href).href;
   const ROCKS_RELIEF_URL = new URL("rocce_rilievo.pmtiles?v=" + ROCKS_VERSION, location.href).href;
   const ROCKS_DOTS_URL = new URL("rocce_puntini.pmtiles?v=" + ROCKS_VERSION, location.href).href;
@@ -266,15 +266,16 @@
       this.el.className = "maplibregl-ctrl maplibregl-ctrl-group";
       const b = document.createElement("button");
       b.className = "ctrl-3d"; b.type = "button"; b.textContent = "Rocks";
-      b.title = "Toggle the experimental rock drawing (Monte Sernio, Creta Grauzaria, Cimadors Alto)";
+      b.title = "Toggle the experimental rock drawing (Monte Sernio, Creta Grauzaria, Cimadors Alto; test area on the Mont Blanc massif)";
       b.addEventListener("click", () => {
         const ids = map.getStyle().layers.map(l => l.id).filter(id => id.startsWith("rock-"));
         const on = map.getLayoutProperty(ids[0], "visibility") !== "visible";
         ids.forEach(id => map.setLayoutProperty(id, "visibility", on ? "visible" : "none"));
         b.classList.toggle("on", on);
-        // fly there only if the drawn area (Monte Sernio, Creta Grauzaria, Cimadors Alto) is not on screen
+        // fly to the main area only if neither drawn area (Sernio/Grauzaria/Cimadors, Mont Blanc test) is on screen
         const vb = map.getBounds();
-        const areaVisible = vb.getEast() > 13.081 && vb.getWest() < 13.251 && vb.getNorth() > 46.398 && vb.getSouth() < 46.501;
+        const seen = (w, s, e, n) => vb.getEast() > w && vb.getWest() < e && vb.getNorth() > s && vb.getSouth() < n;
+        const areaVisible = seen(13.081, 46.398, 13.251, 46.501) || seen(6.855, 45.857, 6.955, 45.914);
         if (on && !areaVisible)
           map.flyTo({ center: [13.166, 46.45], zoom: Math.max(map.getZoom(), 11), duration: 1500 });
       });
