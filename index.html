@@ -212,7 +212,7 @@
   const KEY = String(window.MAPTILER_KEY || "").trim();
   const SPRITE_URL = new URL("sprite", location.href).href + "?v=" + V;
   // The rock drawing is one PMTiles file next to this page, read with HTTP range requests
-  const ROCKS_VERSION = 14;   // raise this number every time rocce.pmtiles is replaced, so browsers and the CDN fetch the new file
+  const ROCKS_VERSION = 13;   // raise this number every time rocce.pmtiles is replaced, so browsers and the CDN fetch the new file
   const ROCKS_URL = new URL("rocce.pmtiles?v=" + ROCKS_VERSION, location.href).href;
   const ROCKS_RELIEF_URL = new URL("rocce_rilievo.pmtiles?v=" + ROCKS_VERSION, location.href).href;
   maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile);
@@ -265,15 +265,15 @@
       this.el.className = "maplibregl-ctrl maplibregl-ctrl-group";
       const b = document.createElement("button");
       b.className = "ctrl-3d"; b.type = "button"; b.textContent = "Rocks";
-      b.title = "Toggle the experimental rock drawing (Monte Sernio, Creta Grauzaria, Cimadors Alto)";
+      b.title = "Toggle the experimental rock drawing (Monte Sernio, Cimadors Alto)";
       b.addEventListener("click", () => {
         const ids = map.getStyle().layers.map(l => l.id).filter(id => id.startsWith("rock-"));
         const on = map.getLayoutProperty(ids[0], "visibility") !== "visible";
         ids.forEach(id => map.setLayoutProperty(id, "visibility", on ? "visible" : "none"));
         b.classList.toggle("on", on);
-        // fly there only if the drawn area (Monte Sernio, Creta Grauzaria, Cimadors Alto) is not on screen
-        if (on && !map.getBounds().contains([13.166, 46.45]))
-          map.flyTo({ center: [13.166, 46.45], zoom: Math.max(map.getZoom(), 11), duration: 1500 });
+        // fly there only if the drawn area (Monte Sernio, Cimadors Alto) is not on screen
+        if (on && !map.getBounds().contains([13.15, 46.468]))
+          map.flyTo({ center: [13.15, 46.468], zoom: Math.max(map.getZoom(), 11), duration: 1500 });
       });
       this.el.appendChild(b);
       return this.el;
